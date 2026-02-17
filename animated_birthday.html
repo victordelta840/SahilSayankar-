@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday Gunjan</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #1a0533;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+        }
+
+        /* Stars */
+        .star {
+            position: fixed;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
+
+        /* Confetti */
+        .confetti-piece {
+            position: fixed;
+            top: -20px;
+            animation: confettiFall linear infinite;
+            border-radius: 3px;
+        }
+
+        @keyframes confettiFall {
+            0% { top: -20px; transform: rotate(0deg) translateX(0); opacity: 1; }
+            100% { top: 110vh; transform: rotate(720deg) translateX(30px); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Text */
+        .happy-text {
+            font-size: 70px;
+            font-weight: bold;
+            color: #ff80bf;
+            text-shadow: 0 0 20px #ff80bf, 0 0 40px #ff4da6;
+            animation: dropIn 1s ease-out, glowPulse 2s infinite alternate;
+            letter-spacing: 8px;
+        }
+
+        .birthday-text {
+            font-size: 70px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 0 0 20px #ffcc00, 0 0 40px #ff9900;
+            animation: dropIn 1.5s ease-out, glowPulse2 2s infinite alternate;
+            letter-spacing: 8px;
+        }
+
+        .name-text {
+            font-size: 80px;
+            font-weight: bold;
+            color: #80ffea;
+            text-shadow: 0 0 20px #80ffea, 0 0 50px #00ffcc;
+            animation: dropIn 2s ease-out, glowPulse3 2s infinite alternate;
+            letter-spacing: 6px;
+            margin-top: 10px;
+        }
+
+        @keyframes dropIn {
+            0% { opacity: 0; transform: translateY(-80px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes glowPulse {
+            0% { text-shadow: 0 0 10px #ff80bf, 0 0 20px #ff4da6; }
+            100% { text-shadow: 0 0 30px #ff80bf, 0 0 60px #ff4da6, 0 0 80px #ff0080; }
+        }
+
+        @keyframes glowPulse2 {
+            0% { text-shadow: 0 0 10px #ffcc00, 0 0 20px #ff9900; }
+            100% { text-shadow: 0 0 30px #ffcc00, 0 0 60px #ff9900, 0 0 80px #ff6600; }
+        }
+
+        @keyframes glowPulse3 {
+            0% { text-shadow: 0 0 10px #80ffea, 0 0 20px #00ffcc; }
+            100% { text-shadow: 0 0 30px #80ffea, 0 0 60px #00ffcc, 0 0 80px #00ff99; }
+        }
+
+        /* Divider */
+        .divider {
+            width: 500px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff80bf, #ffcc00, #80ffea, transparent);
+            margin: 20px auto;
+            border-radius: 5px;
+            animation: expandLine 2s ease-out;
+        }
+
+        @keyframes expandLine {
+            0% { width: 0; opacity: 0; }
+            100% { width: 500px; opacity: 1; }
+        }
+
+        /* Cake */
+        .cake-wrapper {
+            margin: 30px auto;
+            display: inline-block;
+        }
+
+        .candles {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 5px;
+        }
+
+        .candle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: sway 2s ease-in-out infinite alternate;
+        }
+
+        .candle:nth-child(2) { animation-delay: 0.3s; }
+        .candle:nth-child(3) { animation-delay: 0.6s; }
+        .candle:nth-child(4) { animation-delay: 0.9s; }
+        .candle:nth-child(5) { animation-delay: 1.2s; }
+
+        @keyframes sway {
+            0% { transform: rotate(-4deg); }
+            100% { transform: rotate(4deg); }
+        }
+
+        .flame {
+            width: 14px;
+            height: 24px;
+            background: linear-gradient(to top, #ff4500, #ff8c00, #ffff00);
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.4s ease-in-out infinite alternate;
+            box-shadow: 0 0 8px #ff8c00, 0 0 20px #ff4500;
+        }
+
+        @keyframes flicker {
+            0% { transform: scaleX(1) scaleY(1); }
+            100% { transform: scaleX(0.85) scaleY(1.15); }
+        }
+
+        .wax-stick {
+            width: 16px;
+            height: 55px;
+            border-radius: 3px;
+            margin-top: 2px;
+        }
+
+        .layer-top {
+            width: 180px;
+            height: 55px;
+            background: linear-gradient(135deg, #ff80bf, #ff4da6);
+            border-radius: 8px;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(255,128,191,0.6);
+            position: relative;
+        }
+
+        .layer-mid {
+            width: 240px;
+            height: 65px;
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            border-radius: 8px;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(255,204,0,0.6);
+        }
+
+        .layer-bot {
+            width: 300px;
+            height: 75px;
+            background: linear-gradient(135deg, #7b2ff7, #4a00e0);
+            border-radius: 8px;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(123,47,247,0.6);
+        }
+
+        .frosting-top {
+            position: absolute;
+            top: -8px;
+            left: 0; right: 0;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            filter: blur(3px);
+            opacity: 0.6;
+        }
+
+        .plate {
+            width: 330px;
+            height: 18px;
+            background: linear-gradient(135deg, #e0e0e0, #9e9e9e);
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+
+        /* Message */
+        .message {
+            margin-top: 30px;
+            animation: fadeIn 3s ease-in;
+        }
+
+        .message p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.85);
+            line-height: 2.2;
+            text-shadow: 0 0 8px rgba(255,255,255,0.3);
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div id="stars"></div>
+    <div id="confetti"></div>
+
+    <div class="container">
+        <div class="happy-text">HAPPY</div>
+        <div class="birthday-text">BIRTHDAY</div>
+        <div class="name-text">GUNJAN</div>
+
+        <div class="divider"></div>
+
+        <div class="cake-wrapper">
+            <div class="candles">
+                <div class="candle"><div class="flame"></div><div class="wax-stick" style="background: linear-gradient(#ff80bf, #cc0055);"></div></div>
+                <div class="candle"><div class="flame"></div><div class="wax-stick" style="background: linear-gradient(#ffcc00, #ff6600);"></div></div>
+                <div class="candle"><div class="flame"></div><div class="wax-stick" style="background: linear-gradient(#80ffea, #00bfff);"></div></div>
+                <div class="candle"><div class="flame"></div><div class="wax-stick" style="background: linear-gradient(#b388ff, #7c4dff);"></div></div>
+                <div class="candle"><div class="flame"></div><div class="wax-stick" style="background: linear-gradient(#ff8a65, #e64a19);"></div></div>
+            </div>
+
+            <div class="layer-top"><div class="frosting-top"></div></div>
+            <div class="layer-mid"></div>
+            <div class="layer-bot"></div>
+            <div class="plate"></div>
+        </div>
+
+        <div class="message">
+            <p>May your day be as wonderful as you are</p>
+            <p>Wishing you joy, happiness and success</p>
+            <p>Many many happy returns of the day</p>
+        </div>
+    </div>
+
+    <script>
+        // Stars
+        for (let i = 0; i < 120; i++) {
+            const s = document.createElement('div');
+            s.classList.add('star');
+            const size = Math.random() * 3 + 1;
+            s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${Math.random()*2+2}s;`;
+            document.getElementById('stars').appendChild(s);
+        }
+
+        // Confetti
+        const cols = ['#ff80bf','#ffcc00','#80ffea','#b388ff','#ff8a65','#ffffff','#7b2ff7','#ff4da6'];
+        for (let i = 0; i < 80; i++) {
+            const c = document.createElement('div');
+            c.classList.add('confetti-piece');
+            const size = Math.random() * 10 + 5;
+            c.style.cssText = `left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};width:${size}px;height:${size}px;border-radius:${Math.random()>0.5?'50%':'2px'};animation-duration:${Math.random()*4+4}s;animation-delay:${Math.random()*6}s;`;
+            document.getElementById('confetti').appendChild(c);
+        }
+    </script>
+</body>
+</html>
